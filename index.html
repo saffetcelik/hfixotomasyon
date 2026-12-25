@@ -83,13 +83,13 @@
     <div class="izgara">
       <section class="kart">
         <div class="mobil-not">Program Windows bilgisayarda çalışır. Bu sayfayı bilgisayarınızda açıp oradan indirin.</div>
-        <a class="indir" id="indir" href="https://github.com/saffetcelik/hfix-dagitim/releases/download/kurulum/HFix-Otomasyon-Kurulum.exe">
+        <a class="indir" id="indir" href="https://github.com/saffetcelik/hfix-dagitim/releases/download/kurulum/HFix-Otomasyon-Kurulum.zip">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
           Kurulumu indir
         </a>
         <p class="bilgi" id="bilgi">Windows 10 / 11</p>
         <ol>
-          <li>İndirilen <b>HFix-Otomasyon-Kurulum.exe</b> dosyasını açın.</li>
+          <li>İndirilen <b>HFix-Otomasyon-Kurulum.zip</b> dosyasını açın, içindeki <b>HFix-Otomasyon-Kurulum</b> programına çift tıklayın.</li>
           <li>"Kur" düğmesine basın; yönetici izni istenmez.</li>
           <li>Program açılınca size verilen aktivasyon kodunu girin.</li>
         </ol>
@@ -119,7 +119,9 @@
     .then(function (y) { return y.ok ? y.json() : null; })
     .then(function (s) {
       if (!s) return;
-      var exe = (s.assets || []).filter(function (a) { return a.name === 'HFix-Otomasyon-Kurulum.exe'; })[0];
+      // Düğme zip'i indirir (tarayıcılar .exe indirmeyi engelleyebiliyor); zip yoksa exe'nin bilgisi yazılır
+      var dosya = function (ad) { return (s.assets || []).filter(function (a) { return a.name === ad; })[0]; };
+      var exe = dosya('HFix-Otomasyon-Kurulum.zip') || dosya('HFix-Otomasyon-Kurulum.exe');
       var m = /sürüm:\s*([0-9]+\.[0-9]+\.[0-9]+)/.exec(s.body || '');
       var parca = [];
       if (m) parca.push('Sürüm ' + m[1]);
